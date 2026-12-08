@@ -37,7 +37,7 @@ export default function AboutSection() {
 
             <div className="relative z-10 w-[85%] max-w-[420px]">
               <Image
-                src="/images/logo.webp"
+                src="/images/logo.png"
                 alt="Diamond Anmol Brand Logo"
                 width={600}
                 height={600}
