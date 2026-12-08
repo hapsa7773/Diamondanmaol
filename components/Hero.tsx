@@ -3,6 +3,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 
+const products = [
+  {
+    name: "Milk",
+    src: "/images/milk.webp",
+  },
+  {
+    name: "Ghee",
+    src: "/images/ghee.webp",
+  },
+  {
+    name: "Dahi",
+    src: "/images/dahi.webp",
+  },
+];
+
 export default function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-[#F5F8FC]">
@@ -22,7 +37,6 @@ export default function Hero() {
       {/* DESKTOP OVERLAY */}
       <div className="absolute inset-0 -z-10 hidden md:block bg-gradient-to-r from-[#F5F8FC]/50 via-[#F5F8FC]/15 to-transparent" />
 
-      {/* HERO CONTENT */}
       <div className="max-w-7xl mx-auto px-5 md:px-8">
 
         <div className="min-h-[650px] flex items-center py-12 md:py-16 lg:py-12">
@@ -38,26 +52,78 @@ export default function Hero() {
               </span>
             </div>
 
-            {/* HEADING */}
-            <h1 className="text-[42px] sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#173F75] leading-[1.08] tracking-tight">
-              A Little More
+            {/* MOBILE HEADING + DAHI CUP */}
+            <div className="grid grid-cols-[1fr_0.55fr] items-center gap-1 md:block">
 
-              <span className="block text-[#A90F19] mt-1 md:mt-2">
-                Goodness
-              </span>
+              {/* MAIN HEADING */}
+              <h1 className="text-[34px] min-[380px]:text-[38px] sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#173F75] leading-[1.12] tracking-tight">
 
-              <span className="block">
-                Every Day.
-              </span>
-            </h1>
+                A Little More
+
+                <span className="block text-[#A90F19] mt-1 md:mt-2">
+                  Goodness
+                </span>
+
+                <span className="block">
+                  Every Day.
+                </span>
+
+              </h1>
+
+              {/* DAHI CUP - MOBILE ONLY */}
+              <div className="relative md:hidden w-full h-[175px]">
+
+                <Image
+                  src="/images/dahi-cup.webp"
+                  alt="Diamond Anmol Dahi Cup"
+                  fill
+                  sizes="40vw"
+                  className="object-contain"
+                />
+
+              </div>
+
+            </div>
+
+            {/* MOBILE PRODUCTS - HORIZONTAL ROW */}
+            <div className="md:hidden grid grid-cols-3 items-center gap-3 mt-6 mb-5">
+
+              {products.map((product) => (
+                <div
+                  key={product.name}
+                  className="flex flex-col items-center justify-center min-w-0"
+                >
+
+                  <div className="relative w-full h-[105px]">
+
+                    <Image
+                      src={product.src}
+                      alt={`Diamond Anmol ${product.name}`}
+                      fill
+                      sizes="33vw"
+                      className="object-contain"
+                    />
+
+                  </div>
+
+                  <span className="text-xs font-semibold text-[#174B91] mt-1">
+                    {product.name}
+                  </span>
+
+                </div>
+              ))}
+
+            </div>
 
             {/* DESCRIPTION */}
-            <p className="mt-5 md:mt-7 text-sm sm:text-base md:text-lg leading-7 md:leading-8 text-slate-600 max-w-lg">
+            <p className="mt-2 md:mt-7 text-sm sm:text-base md:text-lg leading-7 md:leading-8 text-slate-600 max-w-lg">
+
               Bringing the goodness of dairy to your everyday life.
               Discover Milk, Ghee and Dahi from Diamond Anmol.
+
             </p>
 
-            {/* BUTTONS */}
+            {/* CTA BUTTONS */}
             <div className="flex flex-wrap items-center gap-4 mt-7 md:mt-9">
 
               <Link
@@ -77,43 +143,26 @@ export default function Hero() {
 
             </div>
 
-            {/* DESKTOP TRUST LINE */}
-            <div className="hidden md:flex items-center gap-3 mt-12">
-              <ShieldCheck className="text-[#D2A32C]" size={25} />
+            {/* TRUST LINE */}
+            <div className="flex items-center gap-3 mt-9 md:mt-12">
 
-              <p className="text-sm text-slate-600">
+              <ShieldCheck
+                className="text-[#D2A32C] shrink-0"
+                size={23}
+              />
+
+              <p className="text-xs sm:text-sm text-slate-600">
                 Diamond Anmol – Quality, Trust & Happiness
               </p>
+
             </div>
 
-          </div>
-        </div>
-
-        {/* MOBILE PRODUCT IMAGE */}
-        <div className="md:hidden w-full -mt-4 pb-5">
-
-          <Image
-            src="/images/diamond-hero-bg.png"
-            alt="Diamond Anmol Milk, Ghee and Dahi"
-            width={1536}
-            height={1024}
-            priority
-            sizes="100vw"
-            className="w-full h-auto object-contain"
-          />
-
-          {/* MOBILE TRUST LINE */}
-          <div className="flex items-center justify-center gap-2 mt-3 pb-5">
-            <ShieldCheck className="text-[#D2A32C]" size={21} />
-
-            <p className="text-xs sm:text-sm text-slate-600">
-              Diamond Anmol – Quality, Trust & Happiness
-            </p>
           </div>
 
         </div>
 
       </div>
+
     </section>
   );
 }

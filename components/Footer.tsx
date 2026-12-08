@@ -7,6 +7,8 @@ import {
   Mail,
   Globe,
   ShieldCheck,
+  Phone,
+  MessageCircle,
 } from "lucide-react";
 
 export default function Footer() {
@@ -129,6 +131,50 @@ export default function Footer() {
                 >
                   diamondanmol76@gmail.com
                 </a>
+              </div>
+
+              {/* Customer Care */}
+              <div className="flex gap-3 items-start">
+                <Phone
+                  size={20}
+                  className="shrink-0 text-[#D9A52B] mt-1"
+                />
+
+                <div>
+                  <p className="text-white font-semibold mb-1">
+                    Customer Care
+                  </p>
+
+                  <a
+                    href="tel:+918006772221"
+                    className="hover:text-[#D9A52B] transition"
+                  >
+                    +91 80067 72221
+                  </a>
+
+                  {/* Call and WhatsApp Buttons */}
+                  <div className="flex flex-wrap gap-2 mt-3">
+
+                    <a
+                      href="tel:+918006772221"
+                      className="inline-flex items-center gap-1.5 bg-white text-[#174B91] px-3 py-2 rounded-full text-xs font-semibold hover:bg-[#D9A52B] hover:text-white transition"
+                    >
+                      <Phone size={13} />
+                      Call Now
+                    </a>
+
+                    <a
+                      href="https://wa.me/918006772221"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 bg-[#25D366] text-white px-3 py-2 rounded-full text-xs font-semibold hover:bg-[#1DA851] transition"
+                    >
+                      <MessageCircle size={14} />
+                      WhatsApp
+                    </a>
+
+                  </div>
+                </div>
               </div>
 
               {/* Website */}

@@ -1,7 +1,9 @@
 
 import type { Metadata } from "next";
+import WhatsAppButton from "../components/WhatsAppButton";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import Preloader from "../components/Preloader";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,6 +22,8 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
+          <WhatsAppButton />
+          <Preloader/>
       </body>
     </html>
   );

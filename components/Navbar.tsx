@@ -28,7 +28,7 @@ export default function Navbar() {
           className="relative w-[76px] h-[52px] sm:w-24 sm:h-16 flex-shrink-0"
         >
           <Image
-            src="/images/logo.webp"
+            src="/images/logo.png"
             alt="Diamond Anmol"
             fill
             priority
