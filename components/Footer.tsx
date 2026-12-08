@@ -24,7 +24,7 @@ export default function Footer() {
           <div>
             <div className="relative w-32 h-24 bg-white rounded-xl p-2">
               <Image
-                src="/images/logo.webp"
+                src="/images/logo.png"
                 alt="Diamond Anmol Logo"
                 fill
                 className="object-contain p-2"
