@@ -23,35 +23,55 @@ const highlights = [
 
 export default function AboutSection() {
   return (
-    <section className="relative overflow-hidden bg-[#F5F8FC] py-24 md:py-32">
+    <section className="relative overflow-hidden bg-[#F5F8FC] py-20 md:py-28">
       <div className="max-w-7xl mx-auto px-5 md:px-8">
-
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-14 lg:gap-16 items-center">
 
           {/* Left Visual */}
-          <div className="relative min-h-[440px] md:min-h-[550px] flex items-center justify-center">
+          <div className="relative flex flex-col items-center justify-center py-8 md:py-10">
 
-            <div className="absolute w-[330px] h-[330px] md:w-[460px] md:h-[460px] rounded-full bg-[#E3ECF8]" />
+            {/* Decorative Circles */}
+            <div className="absolute w-[300px] h-[300px] sm:w-[380px] sm:h-[380px] md:w-[460px] md:h-[460px] rounded-full bg-[#E3ECF8]" />
 
-            <div className="absolute w-[290px] h-[290px] md:w-[410px] md:h-[410px] rounded-full border border-[#D4AD54]/50" />
+            <div className="absolute w-[270px] h-[270px] sm:w-[350px] sm:h-[350px] md:w-[410px] md:h-[410px] rounded-full border border-[#D4AD54]/50" />
 
-            <div className="relative z-10 w-[85%] max-w-[420px]">
+            {/* Brand Logo */}
+            <div className="relative z-10 w-[90%] max-w-[420px]">
               <Image
                 src="/images/logo.png"
                 alt="Diamond Anmol Brand Logo"
                 width={600}
                 height={600}
-                className="w-full h-auto object-contain drop-shadow-sm"
+                sizes="(max-width: 768px) 90vw, 420px"
+                className="w-full h-auto object-contain drop-shadow-md"
               />
             </div>
 
-            <div className="absolute bottom-5 left-2 md:left-8 bg-white rounded-2xl shadow-lg px-5 py-4">
-              <p className="text-xs text-slate-500 tracking-wider">
-                OUR BRAND PROMISE
-              </p>
-              <p className="text-lg font-bold text-[#174B91] mt-1">
-                Quality | Trust | Happiness
-              </p>
+            {/* Brand Promise Card */}
+            <div className="relative z-20 mt-5 w-full max-w-[390px] rounded-2xl border border-[#D4AD54]/30 bg-white px-5 py-5 shadow-[0_12px_35px_rgba(23,63,117,0.10)]">
+
+              <div className="flex items-center justify-center gap-3 mb-3">
+                <span className="h-px w-8 bg-[#D4AD54]" />
+                <p className="text-[11px] font-bold tracking-[0.22em] text-slate-500 uppercase">
+                  Our Brand Promise
+                </p>
+                <span className="h-px w-8 bg-[#D4AD54]" />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+                <span className="text-base sm:text-lg font-bold text-[#174B91]">
+                  Quality
+                </span>
+                <span className="text-[#D4AD54] font-bold">✦</span>
+                <span className="text-base sm:text-lg font-bold text-[#174B91]">
+                  Trust
+                </span>
+                <span className="text-[#D4AD54] font-bold">✦</span>
+                <span className="text-base sm:text-lg font-bold text-[#174B91]">
+                  Happiness
+                </span>
+              </div>
+
             </div>
           </div>
 
@@ -111,8 +131,8 @@ export default function AboutSection() {
               Discover Our Story
               <ArrowUpRight size={18} />
             </Link>
-
           </div>
+
         </div>
       </div>
     </section>
